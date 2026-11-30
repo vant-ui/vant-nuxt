@@ -2,12 +2,7 @@ import { createUnplugin } from 'unplugin'
 import MagicString from 'magic-string'
 import type { NuxtOptions } from '@nuxt/schema'
 import { allImportsWithStyle, libraryName } from '../config'
-import {
-  camelize,
-  genSideEffectsImport,
-  resolvePath,
-  toRegExp
-} from '../utils'
+import { camelize, genSideEffectsImport, toRegExp } from '../utils'
 import type { TransformOptions } from '../types'
 
 interface PluginOptions extends TransformOptions {
@@ -37,7 +32,7 @@ export const transformPlugin = createUnplugin((options: PluginOptions) => {
         return true
       }
     },
-    async transform (code, id) {
+    transform (code, id) {
       const styles = new Set<string>()
       const s = new MagicString(code)
 
@@ -57,8 +52,7 @@ export const transformPlugin = createUnplugin((options: PluginOptions) => {
         for (const name of styles) {
           const style = transformStyles(name)
           if (style) {
-            const path = await resolvePath(style)
-            imports += genSideEffectsImport(path)
+            imports += genSideEffectsImport(style)
           }
         }
 

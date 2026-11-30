@@ -1,10 +1,17 @@
+import { dirname } from 'node:path'
 import { createResolver } from '@nuxt/kit'
 import type { NuxtConfigLayer } from '@nuxt/schema'
 import { libraryName } from './config'
 
-export function resolvePath (path: string): Promise<string> {
+let libraryDir: string | undefined
+
+export async function initLibraryDir () {
   const { resolvePath } = createResolver(import.meta.url)
-  return resolvePath(path)
+  libraryDir = await resolvePath(`${libraryName}/package.json`).then(dirname)
+}
+
+export function resolveLibraryPath (path: string): string {
+  return `${libraryDir ?? libraryName}/${path}`
 }
 
 export function getLayersDir (layers: NuxtConfigLayer[]) {
@@ -12,7 +19,10 @@ export function getLayersDir (layers: NuxtConfigLayer[]) {
 
   for (const layer of layers) {
     const srcDir = layer.config.srcDir || layer.cwd
-    if (srcDir.includes('node_modules') && layer.config[libraryName]?.importStyle !== false) {
+    if (
+      srcDir.includes('node_modules') &&
+      layer.config[libraryName]?.importStyle !== false
+    ) {
       list.push(srcDir)
     }
   }
@@ -34,8 +44,9 @@ export function toRegExp (arr: string[], flags?: string): RegExp {
   return new RegExp(`\\b(${arr.join('|')})\\b`, flags)
 }
 
-export function genSideEffectsImport (value: string): string {
-  return `import '${value}';\n`
+export function genSideEffectsImport (from: string): string {
+  const fromPath = resolveLibraryPath(from)
+  return `import '${fromPath}';\n`
 }
 
 export function camelize (value: string): string {

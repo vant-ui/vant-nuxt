@@ -9,7 +9,7 @@ import {
   localePlugin,
   transformPlugin
 } from './core/index'
-import { getLayersDir } from './utils'
+import { getLayersDir, initLibraryDir } from './utils'
 import type { ModuleOptions } from './types'
 export type { ModuleOptions } from './types'
 
@@ -22,9 +22,10 @@ export default defineNuxtModule<ModuleOptions>({
     }
   },
   defaults,
-  setup (options, nuxt) {
+  async setup (options, nuxt) {
     const layers = getLayersDir(nuxt.options._layers)
 
+    await initLibraryDir()
     resolveOptions()
     nuxt.options.imports.autoImport !== false && resolveImports(options)
     nuxt.options.components !== false && resolveComponents(options)
@@ -45,10 +46,12 @@ export default defineNuxtModule<ModuleOptions>({
       )
 
       if (options.defaultLocale && options.defaultLocale !== 'zh-CN') {
-        config.plugins.push(localePlugin.vite({
-          sourcemap: nuxt.options.sourcemap[mode],
-          locale: options.defaultLocale
-        }))
+        config.plugins.push(
+          localePlugin.vite({
+            sourcemap: nuxt.options.sourcemap[mode],
+            locale: options.defaultLocale
+          })
+        )
       }
     })
 
@@ -68,10 +71,12 @@ export default defineNuxtModule<ModuleOptions>({
         )
 
         if (options.defaultLocale && options.defaultLocale !== 'zh-CN') {
-          config.plugins.push(localePlugin.webpack({
-            sourcemap: nuxt.options.sourcemap[mode],
-            locale: options.defaultLocale
-          }))
+          config.plugins.push(
+            localePlugin.webpack({
+              sourcemap: nuxt.options.sourcemap[mode],
+              locale: options.defaultLocale
+            })
+          )
         }
       })
     })
