@@ -4,8 +4,8 @@ import type { NuxtOptions } from '@nuxt/schema'
 import { libraryName } from '../config'
 
 interface LocalePluginOptions {
-  sourcemap?: NuxtOptions['sourcemap']['client']
-  locale: string
+  sourcemap?: NuxtOptions['sourcemap']['client'];
+  locale: string;
 }
 
 export const localePlugin = createUnplugin((options: LocalePluginOptions) => {
@@ -25,7 +25,7 @@ export const localePlugin = createUnplugin((options: LocalePluginOptions) => {
         return {
           code: s.toString(),
           map: options.sourcemap
-            ? s.generateMap({ source: id, includeContent: true })
+            ? s.generateMap({ source: id, includeContent: true, hires: true })
             : undefined
         }
       }

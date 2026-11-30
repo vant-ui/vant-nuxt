@@ -2,13 +2,18 @@ import { createUnplugin } from 'unplugin'
 import MagicString from 'magic-string'
 import type { NuxtOptions } from '@nuxt/schema'
 import { allImportsWithStyle, libraryName } from '../config'
-import { camelize, genSideEffectsImport, resolvePath, toRegExp } from '../utils'
+import {
+  camelize,
+  genSideEffectsImport,
+  resolvePath,
+  toRegExp
+} from '../utils'
 import type { TransformOptions } from '../types'
 
 interface PluginOptions extends TransformOptions {
-  layers: string[]
-  sourcemap?: NuxtOptions['sourcemap']['client']
-  transformStyles: (name: string) => undefined | string
+  layers: string[];
+  sourcemap?: NuxtOptions['sourcemap']['client'];
+  transformStyles: (name: string) => undefined | string;
 }
 
 const componentsRegExp =
@@ -64,7 +69,7 @@ export const transformPlugin = createUnplugin((options: PluginOptions) => {
         return {
           code: s.toString(),
           map: options.sourcemap
-            ? s.generateMap({ source: id, includeContent: true })
+            ? s.generateMap({ source: id, includeContent: true, hires: true })
             : undefined
         }
       }
