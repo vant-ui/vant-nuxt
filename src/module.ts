@@ -40,6 +40,7 @@ export default defineNuxtModule<ModuleOptions>({
           layers,
           include: options.include,
           exclude: options.exclude,
+          components: options.components,
           sourcemap: nuxt.options.sourcemap[mode],
           transformStyles: name => resolveStyles(options, name)
         })
@@ -65,6 +66,7 @@ export default defineNuxtModule<ModuleOptions>({
             layers,
             include: options.include,
             exclude: options.exclude,
+            components: options.components,
             sourcemap: nuxt.options.sourcemap[mode],
             transformStyles: name => resolveStyles(options, name)
           })
