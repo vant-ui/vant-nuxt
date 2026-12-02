@@ -1,3 +1,4 @@
+export * from './cache'
 export * from './components'
 export * from './imports'
 export * from './lazyload'

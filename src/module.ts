@@ -1,6 +1,7 @@
-import { addPluginTemplate, defineNuxtModule } from '@nuxt/kit'
+import { addPluginTemplate, addTemplate, defineNuxtModule } from '@nuxt/kit'
 import { defaults, libraryName } from './config'
 import {
+  resolveCache,
   resolveComponents,
   resolveImports,
   resolveLazyload,
@@ -25,10 +26,16 @@ export default defineNuxtModule<ModuleOptions>({
   async setup (options, nuxt) {
     const layers = getLayersDir(nuxt.options._layers)
 
+    // disable the `cache` option when building applications
+    if (!nuxt.options.dev) {
+      options.cache = false
+    }
+
     await initLibraryDir()
-    resolveOptions()
+    resolveOptions(options)
     nuxt.options.imports.autoImport !== false && resolveImports(options)
     nuxt.options.components !== false && resolveComponents(options)
+    options.cache && addTemplate(resolveCache(options))
     options.lazyload && addPluginTemplate(resolveLazyload(options))
 
     nuxt.hook('vite:extendConfig', (config, { isClient }) => {
