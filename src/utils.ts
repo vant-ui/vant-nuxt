@@ -14,6 +14,17 @@ export function resolveLibraryPath (path: string): string {
   return `${libraryDir ?? libraryName}/${path}`
 }
 
+export function resolveComponentPath (
+  path: string,
+  cache: boolean | undefined
+): string {
+  if (cache) {
+    return `#build/${libraryName}-cache.mjs`
+  }
+
+  return resolveLibraryPath(path)
+}
+
 export function getLayersDir (layers: NuxtConfigLayer[]) {
   const list = []
 

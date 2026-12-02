@@ -21,7 +21,9 @@ const importsRegExp = toRegExp(Object.keys(allImportsWithStyle), 'g')
 
 function collectComponentNames (code: string): Set<string> {
   const names = new Set<string>()
-  const componentRegExp = new RegExp(`${libraryName}/es/[A-Za-z-]+/index.mjs$`)
+  const componentRegExp = new RegExp(
+    `${libraryName}(/es/[A-Za-z-]+/index|-cache).mjs$`
+  )
 
   if (componentRegExp.test(code) || code.includes('virtual:nuxt-component:')) {
     const imports = findStaticImports(code)

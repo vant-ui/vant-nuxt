@@ -1,10 +1,10 @@
 import { addComponent } from '@nuxt/kit'
 import { libraryName } from '../config'
-import { hyphenate, resolveLibraryPath, toArray } from '../utils'
+import { hyphenate, resolveComponentPath, toArray } from '../utils'
 import type { ModuleOptions } from '../types'
 
 export function resolveComponents (config: ModuleOptions) {
-  const { components, excludeExports } = config
+  const { components, excludeExports, cache } = config
 
   components.forEach((item) => {
     const [name, alias, from] = toArray(item)
@@ -17,7 +17,7 @@ export function resolveComponents (config: ModuleOptions) {
     addComponent({
       export: name,
       name: alias || `Van${name}`,
-      filePath: resolveLibraryPath(filePath)
+      filePath: resolveComponentPath(filePath, cache)
     })
   })
 }

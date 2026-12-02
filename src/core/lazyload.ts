@@ -9,7 +9,7 @@ export function resolveLazyload (config: ModuleOptions) {
   return {
     filename: `${libraryName}-lazyload.plugin.mjs`,
     getContents: () => `import { defineNuxtPlugin } from '#imports';
-import { Lazyload } from 'vant';
+import { Lazyload } from '${libraryName}';
 
 export default defineNuxtPlugin(nuxtApp => {
   nuxtApp.vueApp.use(Lazyload${options});

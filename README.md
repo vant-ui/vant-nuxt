@@ -21,7 +21,7 @@ npm i vant @vant/nuxt -D
 
 ```ts
 export default defineNuxtConfig({
-  modules: ['@vant/nuxt'],
+  modules: ["@vant/nuxt"],
   vant: {
     /** Options */
   },
@@ -63,6 +63,15 @@ Whether to automatically import styles.
 - Type: `string`
 
 Replace default locale, you can find locale list [here](https://github.com/youzan/vant/tree/main/packages/vant/src/locale/lang).
+
+### cache
+
+- Type: `boolean`
+- Default: `true`
+
+Whether to cache the Vant components and directives. **Only effective in development mode**.
+
+Enabled by default, this gives you faster loading speed in development mode. Set it to `false` to disable it.
 
 ### excludeExports
 

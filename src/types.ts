@@ -1,10 +1,10 @@
 /** name: export name from the library, as: the name you want to use in your project, from: the name of library */
-export type PresetImport = string | [name: string, as?: string, from?: string]
+export type PresetImport = string | [name: string, as?: string, from?: string];
 
 /** Used to filter files that need to automatically import styles and other functions */
 export interface TransformOptions {
-  include: RegExp[]
-  exclude: RegExp[]
+  include: RegExp[];
+  exclude: RegExp[];
 }
 
 export interface ModuleOptions extends TransformOptions {
@@ -20,32 +20,40 @@ export interface ModuleOptions extends TransformOptions {
    * lazyload: { lazyComponent: true },
    * ```
    */
-  lazyload: boolean | { lazyComponent?: boolean; lazyImage?: boolean }
+  lazyload: boolean | { lazyComponent?: boolean; lazyImage?: boolean };
   /**
    * Whether to automatically import style files.
    *
    * @default true
    */
-  importStyle: boolean
+  importStyle: boolean;
   /**
    * Replace default locale, you can find locale list [here](https://github.com/youzan/vant/tree/main/packages/vant/src/locale/lang).
    *
    * @default 'zh-CN'
    * @example 'en-US'
    */
-  defaultLocale?: string
+  defaultLocale: string;
   /**
    * Exclude exports from Vant that are not component content.
    *
    * @default ['Lazyload', 'Locale']
    */
-  excludeExports: string[]
+  excludeExports: string[];
   /**
    * If there are components that are not imported automatically from Vant, you need to add the component here.
    */
-  components: PresetImport[]
+  components: PresetImport[];
   /**
    * If you wish to add automatically import content from Vant, you can add it here.
    */
-  imports: PresetImport[]
+  imports: PresetImport[];
+  /**
+   * Whether to cache the Vant components and directives. **Only effective in development mode**.
+   *
+   * Enabled by default, this gives you faster loading speed in development mode. Set it to `false` to disable it.
+   *
+   * @default true
+   */
+  cache: boolean;
 }

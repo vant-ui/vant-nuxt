@@ -50,6 +50,8 @@ const defaultExclude: RegExp[] = [
 export const defaults: ModuleOptions = {
   lazyload: false,
   importStyle: true,
+  defaultLocale: 'zh-CN',
+  cache: true,
   components: allComponents,
   imports: allImports,
   excludeExports: defaultExcludeExports,
