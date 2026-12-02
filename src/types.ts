@@ -49,11 +49,11 @@ export interface ModuleOptions extends TransformOptions {
    */
   imports: PresetImport[];
   /**
-   * Whether to cache the element-plus components and directives. **Only effective in development mode**.
+   * Whether to cache the Vant components and directives. **Only effective in development mode**.
    *
    * Enabled by default, this gives you faster loading speed in development mode. Set it to `false` to disable it.
    *
-   * @default 'true'
+   * @default true
    */
   cache: boolean;
 }
