@@ -1,6 +1,6 @@
 {
   "name": "@vant/nuxt",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Vant module for Nuxt",
   "license": "MIT",
   "type": "module",
